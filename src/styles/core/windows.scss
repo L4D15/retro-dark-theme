@@ -10,7 +10,7 @@
         border-bottom: $main-border;
     }
 
-    nav.tabs:not(.mosh) > [data-tab] {
+    nav.tabs > [data-tab] {
         color: $mutted-color;
 
         &:hover {
