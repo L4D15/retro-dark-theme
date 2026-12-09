@@ -14,6 +14,13 @@
                 "Hint": "Bordes de color temblorosos en los textos tirables al pasar el ratón por encima."
             }
         },
-        "SystemModuleMoved": "Las hojas retro de {system} ahora tienen su propio módulo: instala y activa {module} para seguir usándolas."
+        "SystemModuleMoved": "Las hojas retro de {system} ahora tienen su propio módulo: instala y activa {module} para seguir usándolas.",
+        "Callouts": {
+            "Title": "Callouts",
+            "Read": "Leer en voz alta",
+            "Info": "Información",
+            "Tip": "Consejo",
+            "Warning": "Aviso"
+        }
     }
 }

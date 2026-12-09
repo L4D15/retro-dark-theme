@@ -14,6 +14,13 @@
                 "Hint": "Shaking color fringes on rollable text when hovering over it."
             }
         },
-        "SystemModuleMoved": "The retro {system} sheets have moved to their own module: install and enable {module} to keep them."
+        "SystemModuleMoved": "The retro {system} sheets have moved to their own module: install and enable {module} to keep them.",
+        "Callouts": {
+            "Title": "Callouts",
+            "Read": "Read aloud",
+            "Info": "Information",
+            "Tip": "Tip",
+            "Warning": "Warning"
+        }
     }
 }

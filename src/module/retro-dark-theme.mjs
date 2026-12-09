@@ -24,12 +24,38 @@ Hooks.once('init', function () {
         default: false,
     });
     _forceDarkTheme();
+    _registerCallouts();
 });
 
 Hooks.once('ready', function () {
     _announceSystemModule();
     console.log(`${MODULE_ID} | Retro Dark Theme initialized successfully.`);
 });
+
+/** Callout types, by the `data-callout` the styles color and give an icon to. */
+const CALLOUTS = {
+    read: 'Read',
+    info: 'Info',
+    tip: 'Tip',
+    warning: 'Warning',
+};
+
+/**
+ * Add the callouts to the editor, under Format > Custom > Callouts. Each one wraps the
+ * selected paragraphs, or starts an empty one, in an aside the styles mark by its type.
+ * The menu localizes the titles when it's drawn.
+ */
+function _registerCallouts() {
+    CONFIG.TextEditor.inserts.push({
+        action: `${MODULE_ID}-callouts`,
+        title: 'RETRO_DARK_THEME.Callouts.Title',
+        children: Object.entries(CALLOUTS).map(([type, key]) => ({
+            action: `${MODULE_ID}-callout-${type}`,
+            title: `RETRO_DARK_THEME.Callouts.${key}`,
+            html: `<aside class="retro-callout" data-callout="${type}"><selection><p></p></selection></aside>`,
+        })),
+    });
+}
 
 /**
  * Register a client setting per CRT effect. Disabled effects are flagged with a
