@@ -30,19 +30,19 @@ $accent-border: 1px solid $accent-color;
 $active-border: 1px solid $highlight-color;
 $disabled-border: 1px dashed $terminal-color;
 
-$text-main-font: 'Blinker', sans-serif;
-$text-main-size: 1rem;
-$text-line-height: 1.2rem;
+$text-main-font: 'Allo', 'Blinker', sans-serif;
+$text-main-size: var(--font-size-14);
+$text-line-height: 1.6;
 $text-secondary-font: 'IBM Plex Mono', monospace;
 
-// Body text in system sheets (descriptions, abilities, notes...), same as their inputs
+// Console-like body text (chat messages, bubbles...)
 $sheet-text-font: 'IBM Plex Mono', monospace;
 $sheet-text-size: 0.8rem;
 $sheet-text-line-height: 1.2rem;
 
 // Journal
 $journal-background: #000;
-$journal-text-color: #aaa;
+$journal-text-color: #d6d6d6;
 
 $title-top-color: #af1c1c;
 $title-top-font: 'Orbitron', monospace;
@@ -97,16 +97,6 @@ $input-text-font: 'IBM Plex Mono', sans-serif;
 $input-text-color: $terminal-color;
 $input-border: 1px solid $terminal-color;
 $input-border-radius: 0px;
-
-// Sheet hierarchy: bright values, dimmer labels, dimmest frames
-$value-color: #ececec;
-$label-color: #8c8c8c;
-$frame-color: #555;
-$frame-border: 1px solid $frame-color;
-
-// Accent each player picks in the settings, set as `--rdt-accent` (none by default)
-$accent-value-color: var(--rdt-accent, #{$value-color});
-$accent-hover-color: var(--rdt-accent, #{$highlight-color});
 
 // Scroll Bar
 $scrollbar-color: #ddd;

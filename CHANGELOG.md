@@ -1,3 +1,10 @@
+# 4.0.0
+
+-   General: The Mothership sheets, chat cards and dialogs move to their own module, [Retro - Mothership](https://github.com/L4D15/retro-mothership), so this theme only styles the Foundry interface and can be combined with the system modules or replaced by another UI theme. Game Masters of Mothership worlds get a notice to install it.
+-   General: The accent color settings move to Retro - Mothership, as they only applied to the system sheets.
+-   Journals: Body text in Allo at the Foundry default size, brighter and with more line spacing, for easier reading.
+-   Journals: Add read aloud, information, tip and warning callouts, marked by a small icon, to the text editor, under Format > Custom > Callouts.
+
 # 3.4.0
 
 -   General: Add a per-player accent color setting, which can tint just the highlights or whole Mothership sheets.

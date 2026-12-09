@@ -47,7 +47,11 @@ module.exports = (env, argv) => {
                 filename: 'retro-dark-theme.css',
             }),
             new CopyPlugin({
-                patterns: [{ from: 'module.json' }, { from: 'lang', to: 'lang' }],
+                patterns: [
+                    { from: 'module.json' },
+                    { from: 'lang', to: 'lang' },
+                    { from: 'fonts', to: 'fonts' },
+                ],
             }),
         ],
         output: {

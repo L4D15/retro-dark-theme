@@ -9,9 +9,7 @@
 @import './core/windows';
 @import './core/chat';
 @import './core/journal';
-
-// System specific
-@import './systems/mothership';
+@import './core/callouts';
 
 // Module specific
 @import './modules/gm-screen';

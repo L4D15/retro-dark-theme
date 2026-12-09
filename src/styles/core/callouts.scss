@@ -1,0 +1,60 @@
+// Callouts added from the editor (Format > Custom > Callouts), shown in journals, item
+// descriptions or wherever rich text is. No header: just a small icon of the type in the
+// top right corner, so the callout takes no more height than its text.
+.retro-callout {
+    --callout-color: #{$terminal-color};
+    --callout-icon: '\f05a';
+
+    position: relative;
+    display: block;
+    margin: 1rem 0.4rem 1rem 0;
+    padding: 0.5rem 2rem 0.5rem 0.75rem;
+    border: 1px solid color-mix(in srgb, var(--callout-color) 35%, transparent);
+    border-left: 3px solid var(--callout-color);
+    background: color-mix(in srgb, var(--callout-color) 8%, #000);
+
+    &::before {
+        content: var(--callout-icon);
+        position: absolute;
+        top: 0.5rem;
+        right: 0.6rem;
+        font-family: var(--font-awesome);
+        font-weight: 900;
+        font-size: 0.75rem;
+        line-height: 1;
+        color: var(--callout-color);
+        opacity: 0.8;
+    }
+
+    > :first-child {
+        margin-top: 0;
+    }
+
+    > :last-child {
+        margin-bottom: 0;
+    }
+
+    &[data-callout='read'] {
+        --callout-color: #e0a526;
+        --callout-icon: '\f518';
+
+        p {
+            color: $text-highlight-color;
+        }
+    }
+
+    &[data-callout='info'] {
+        --callout-color: #4fb8e8;
+        --callout-icon: '\f05a';
+    }
+
+    &[data-callout='tip'] {
+        --callout-color: #{$success-color};
+        --callout-icon: '\f0eb';
+    }
+
+    &[data-callout='warning'] {
+        --callout-color: #{$failure-color};
+        --callout-icon: '\f071';
+    }
+}
