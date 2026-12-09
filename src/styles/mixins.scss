@@ -12,10 +12,15 @@
     $size: $text-main-size,
     $line-height: $text-line-height
 ) {
-    p {
+    // Body text, also in lists and quotes so they match the paragraphs around them
+    p,
+    li,
+    blockquote {
         font-family: $font;
         font-size: $size;
         line-height: $line-height;
+        // Allo at its sharpest: its default roundness reads too friendly for the theme
+        font-variation-settings: 'ROND' 0;
     }
 
     h1 {
@@ -70,11 +75,6 @@
         color: $quote-text-color;
         margin: 1rem 0.4rem 1rem 0rem;
         padding: 1rem;
-
-        p {
-            font-family: $text-secondary-font;
-            font-size: 0.9rem;
-        }
     }
 
     .content-link {

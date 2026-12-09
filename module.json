@@ -13,7 +13,7 @@
         "verified": "14"
     },
     "esmodules": ["retro-dark-theme.bundle.mjs"],
-    "styles": ["retro-dark-theme.css"],
+    "styles": ["fonts/allo.css", "retro-dark-theme.css"],
     "languages": [
         {
             "lang": "en",

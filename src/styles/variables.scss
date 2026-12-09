@@ -30,9 +30,9 @@ $accent-border: 1px solid $accent-color;
 $active-border: 1px solid $highlight-color;
 $disabled-border: 1px dashed $terminal-color;
 
-$text-main-font: 'Blinker', sans-serif;
-$text-main-size: 1rem;
-$text-line-height: 1.2rem;
+$text-main-font: 'Allo', 'Blinker', sans-serif;
+$text-main-size: var(--font-size-14);
+$text-line-height: 1.6;
 $text-secondary-font: 'IBM Plex Mono', monospace;
 
 // Console-like body text (chat messages, bubbles...)
@@ -42,7 +42,7 @@ $sheet-text-line-height: 1.2rem;
 
 // Journal
 $journal-background: #000;
-$journal-text-color: #aaa;
+$journal-text-color: #d6d6d6;
 
 $title-top-color: #af1c1c;
 $title-top-font: 'Orbitron', monospace;

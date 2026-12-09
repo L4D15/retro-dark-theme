@@ -1,0 +1,9 @@
+/* Allo 1.2.4 by Josh Puckett, variable in optical size, weight and roundness ("ROND").
+   SIL Open Font License 1.1, see OFL.txt. https://allo.joshpuckett.me */
+@font-face {
+    font-family: 'Allo';
+    src: url('./AlloVariable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
