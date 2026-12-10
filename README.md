@@ -18,4 +18,10 @@ The text editor gets read aloud, information, tip and warning callouts, under Fo
 
 ## Credits
 
-Journal text is set in [Allo](https://allo.joshpuckett.me) by Josh Puckett, under the SIL Open Font License 1.1 (see `fonts/OFL.txt`).
+The theme ships its fonts, so it loads nothing from outside the Foundry server. Each one is under the SIL Open Font License 1.1, with the license next to the font files:
+
+-   [VT323](https://github.com/phoikoi/VT323) by The VT323 Project Authors (`fonts/vt323/OFL.txt`), for titles and headings.
+-   [IBM Plex Mono](https://github.com/IBM/plex) by IBM Corp. (`fonts/ibm-plex-mono/OFL.txt`), for journal and console text.
+-   [Blinker](https://github.com/supertype-de/Blinker) by the Blinker project authors (`fonts/blinker/OFL.txt`), for the interface.
+-   [Orbitron](https://github.com/theleagueof/orbitron) by The Orbitron Project Authors (`fonts/orbitron/OFL.txt`).
+-   [Allo](https://allo.joshpuckett.me) by Josh Puckett (`fonts/OFL.txt`).

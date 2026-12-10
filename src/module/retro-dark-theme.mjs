@@ -2,11 +2,18 @@ import '../styles/retro-dark-theme.scss';
 
 const MODULE_ID = 'retro-dark-theme';
 
-/** CRT effects each player can turn off, in case they get in the way of reading. */
+/** CRT effects each player can tone down or turn off, in case they get in the way of reading. */
 const CRT_EFFECTS = {
     scanlines: 'Scanlines',
     glow: 'Glow',
     aberration: 'Aberration',
+};
+
+/** Intensity of each CRT effect, by the key of its label. */
+const EFFECT_LEVELS = {
+    off: 'Off',
+    subtle: 'Subtle',
+    strong: 'Strong',
 };
 
 /** Module with the retro sheets for each system, to point Game Masters to after the split. */
@@ -58,26 +65,53 @@ function _registerCallouts() {
 }
 
 /**
- * Register a client setting per CRT effect. Disabled effects are flagged with a
- * `retro-dark-theme-no-<effect>` class on the body, which the styles use to turn them off.
+ * Register a client setting per CRT effect, with its intensity. The body is flagged with a
+ * `retro-dark-theme-no-<effect>` class for the effects turned off, which Retro - Mothership
+ * reads too, and `retro-dark-theme-subtle-<effect>` for the toned down ones. Strong effects
+ * take no class: they are the base styles.
  */
 function _registerEffectSettings() {
     for (const [effect, key] of Object.entries(CRT_EFFECTS)) {
-        const toggle = (enabled) =>
-            document.body.classList.toggle(`${MODULE_ID}-no-${effect}`, !enabled);
+        const apply = (level) => {
+            document.body.classList.toggle(`${MODULE_ID}-no-${effect}`, level === 'off');
+            document.body.classList.toggle(`${MODULE_ID}-subtle-${effect}`, level === 'subtle');
+        };
 
-        game.settings.register(MODULE_ID, `effect.${effect}`, {
+        _migrateEffectSetting(effect);
+        game.settings.register(MODULE_ID, `effects.${effect}`, {
             name: `RETRO_DARK_THEME.Settings.${key}.Name`,
             hint: `RETRO_DARK_THEME.Settings.${key}.Hint`,
             scope: 'client',
             config: true,
-            type: Boolean,
-            default: true,
-            onChange: toggle,
+            type: String,
+            choices: Object.fromEntries(
+                Object.entries(EFFECT_LEVELS).map(([level, label]) => [
+                    level,
+                    `RETRO_DARK_THEME.Settings.Levels.${label}`,
+                ])
+            ),
+            default: 'strong',
+            onChange: apply,
         });
 
-        toggle(game.settings.get(MODULE_ID, `effect.${effect}`));
+        apply(game.settings.get(MODULE_ID, `effects.${effect}`));
     }
+}
+
+/**
+ * Effects used to be just on or off (`effect.<effect>`, a boolean). Carry over the choice of
+ * players who made one: off stays off, and on becomes strong, the look they had chosen.
+ * Players who never touched it get the new default.
+ */
+function _migrateEffectSetting(effect) {
+    const storage = game.settings.storage.get('client');
+    const oldKey = `${MODULE_ID}.effect.${effect}`;
+    const stored = storage.getItem(oldKey);
+    if (stored === null) return;
+
+    const level = JSON.parse(stored) === false ? 'off' : 'strong';
+    storage.setItem(`${MODULE_ID}.effects.${effect}`, JSON.stringify(level));
+    storage.removeItem(oldKey);
 }
 
 /**

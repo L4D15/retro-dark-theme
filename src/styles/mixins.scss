@@ -6,6 +6,24 @@
     text-shadow: none;
 }
 
+// Entry of a vertical list: gray on hover, and a bar on the left with a lighter
+// background when selected. Inset shadow instead of a border so nothing moves.
+@mixin selectable-entry($active-selector: '&.active') {
+    // Square, or the corners cut into the selection bar
+    border-radius: 0;
+
+    &:hover {
+        background: $hover-background;
+    }
+
+    #{$active-selector} {
+        border: none;
+        background: $selected-background;
+        box-shadow: $selected-bar;
+        color: $highlight-color;
+    }
+}
+
 // Typography for rich text content (journals, editors, chat cards...)
 @mixin rich-text(
     $font: $text-main-font,
@@ -21,6 +39,21 @@
         line-height: $line-height;
         // Allo at its sharpest: its default roundness reads too friendly for the theme
         font-variation-settings: 'ROND' 0;
+    }
+
+    // Titles: room for a second line, and more space above than below, so each one
+    // reads as the start of its section rather than the end of the previous one.
+    h1,
+    h2,
+    h3,
+    h4:not(.dice-total),
+    h5 {
+        line-height: $title-line-height;
+        margin: 1.25em 0 0.5em;
+
+        &:first-child {
+            margin-top: 0;
+        }
     }
 
     h1 {

@@ -3,11 +3,20 @@
 .window-app {
     border: $ui-window-border;
     border-radius: 0;
+    // Lifts the window off the scene and off the windows under it, both black
+    box-shadow: 0 6px 24px 4px rgba(0, 0, 0, 0.9);
     color: $ui-main-color;
 
     .window-header {
         font-family: $ui-font;
         border-bottom: $main-border;
+    }
+
+    // Vertical tabs, such as the setting categories
+    nav.tabs.vertical > [data-tab] {
+        @include selectable-entry;
+        // Room for the selection bar, which would cover the first letter
+        padding-inline: 0.6rem 0.4rem;
     }
 
     nav.tabs > [data-tab] {
@@ -25,11 +34,20 @@
         }
     }
 
+    // Upright: Blinker has no italics, and the slanted letters the browser makes up for it
+    // crowd each other. Set apart from the labels by their color instead.
     .hint,
     p.notes {
         font-family: $ui-font;
         color: $mutted-color;
-        font-style: italic;
+        font-style: normal;
+        line-height: 1.45;
+        letter-spacing: 0.01em;
+    }
+
+    // Blinker's bold letters nearly touch at this size
+    .form-group > label {
+        letter-spacing: 0.02em;
     }
 }
 
