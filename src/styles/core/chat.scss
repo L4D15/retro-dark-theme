@@ -10,11 +10,12 @@
 .chat-message {
     @include crt;
     background: $ui-background-color;
-    border: $nav-border;
+    border: $chat-msg-border;
     border-radius: 0;
     box-shadow: none;
     color: $input-text-color;
     padding: 0;
+    margin: 6px 4px;
 
     &.whisper {
         border-style: dashed;
@@ -42,6 +43,12 @@
 
         .message-metadata {
             color: $mutted-color;
+
+            // Delete only on demand, so it doesn't draw the eye in every message
+            .message-delete {
+                opacity: 0;
+                transition: opacity 0.15s;
+            }
 
             a:hover {
                 color: $highlight-color;
@@ -99,6 +106,14 @@
         }
     }
 
+    // Same path as the rule that hides it, or that one wins
+    &:hover,
+    &:focus-within {
+        .message-header .message-metadata .message-delete {
+            opacity: 1;
+        }
+    }
+
     .message-portrait {
         width: 36px;
         height: 36px;
@@ -145,7 +160,9 @@
             text-align: center;
         }
 
+        // The formula is a label for the total: same box, quieter edge
         .dice-formula {
+            border-color: $panel-border-color;
             font-family: $sheet-text-font;
             font-size: $sheet-text-size;
             color: $mutted-color;

@@ -7,13 +7,22 @@
             "name": "Ladislao Lainez"
         }
     ],
-    "version": "4.0.0",
+    "version": "4.1.0",
     "compatibility": {
         "minimum": "13",
         "verified": "14"
     },
-    "esmodules": ["retro-dark-theme.bundle.mjs"],
-    "styles": ["fonts/allo.css", "retro-dark-theme.css"],
+    "esmodules": [
+        "retro-dark-theme.bundle.mjs"
+    ],
+    "styles": [
+        "fonts/allo.css",
+        "fonts/blinker/blinker.css",
+        "fonts/ibm-plex-mono/ibm-plex-mono.css",
+        "fonts/orbitron/orbitron.css",
+        "fonts/vt323/vt323.css",
+        "retro-dark-theme.css"
+    ],
     "languages": [
         {
             "lang": "en",
@@ -28,10 +37,16 @@
     ],
     "flags": {
         "hotReload": {
-            "extensions": ["css", "html", "json"],
-            "paths": ["."]
+            "extensions": [
+                "css",
+                "html",
+                "json"
+            ],
+            "paths": [
+                "."
+            ]
         }
     },
     "manifest": "https://github.com/L4D15/retro-dark-theme/releases/latest/download/module.json",
-    "download": "https://github.com/L4D15/retro-dark-theme/releases/download/4.0.0/retro-dark-theme.zip"
+    "download": "https://github.com/L4D15/retro-dark-theme/releases/download/4.1.0/retro-dark-theme.zip"
 }

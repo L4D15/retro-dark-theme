@@ -5,6 +5,32 @@
     --control-button-border-color: #{$terminal-color};
 }
 
+// Toggle tools (blue and purple in core): gray when on, so they read as switched on
+// rather than as the selected tool, which is black with a white border.
+.ui-control,
+.placeable-hud,
+#measurement .waypoint-label {
+    --toggle-bg-color: #{$ui-tab-background};
+    --toggle-border-color: #{$panel-border-color};
+    --toggle-active-bg-color: #{$panel-border-color};
+    --toggle-active-border-color: #{$highlight-color};
+}
+
+// Empty hotbar slots: a dashed outline, so the bar shows where macros can be dropped
+#hotbar .slot.open {
+    border: 1px dashed $panel-border-color;
+
+    .key {
+        color: $mutted-color;
+    }
+}
+
+// Square corners, like every other control of the theme
+#scene-navigation .ui-control,
+#hotbar .slot {
+    border-radius: 0;
+}
+
 #scene-navigation .ui-control.scene,
 #players {
     font-family: $ui-font;
@@ -18,9 +44,7 @@
     }
 }
 
-// Combat tracker
-.combat-tracker .combatant.active {
-    border: none;
-    border-top: 1px solid $accent-color;
-    border-bottom: 1px solid $accent-color;
+// Combat tracker: the combatant whose turn it is
+.combat-tracker .combatant {
+    @include selectable-entry;
 }

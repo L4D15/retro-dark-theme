@@ -8,26 +8,25 @@
         background: $journal-sidebar-background;
 
         .toc .page {
+            @include selectable-entry;
+
             .page-heading:hover,
             .heading:hover {
                 color: $accent-color;
                 @include no-glow;
             }
-
-            &.active {
-                border: none;
-                border-top: 1px solid $accent-color;
-                border-bottom: 1px solid $accent-color;
-            }
         }
     }
 
+    // Journal title: on black instead of the gray band, where the red sank to 2:1
     .journal-header .title {
         color: $title-top-color;
+        background: none;
         font-family: $title-top-font;
         font-style: normal;
         text-transform: uppercase;
-        font-weight: normal;
+        font-weight: 600;
+        letter-spacing: 0.05em;
         border: none;
     }
 
@@ -42,7 +41,10 @@
         background: $journal-header-background;
         color: $journal-title-color;
 
-        h1 {
+        // The page title is an h1 to h3, after the page's title level
+        h1,
+        h2,
+        h3 {
             font-family: $journal-title-font;
             color: $journal-title-color;
             font-style: normal;

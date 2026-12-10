@@ -3,7 +3,7 @@
         "Settings": {
             "Scanlines": {
                 "Name": "Scanlines",
-                "Hint": "Horizontal lines and RGB pattern over windows and chat messages."
+                "Hint": "Horizontal lines and RGB pattern over windows and chat messages. Subtle keeps them faint enough to read through."
             },
             "Glow": {
                 "Name": "Glow",
@@ -11,7 +11,12 @@
             },
             "Aberration": {
                 "Name": "Chromatic Aberration",
-                "Hint": "Shaking color fringes on rollable text when hovering over it."
+                "Hint": "Shaking color fringes on rollable text when hovering over it. Off for players who ask their system to reduce motion."
+            },
+            "Levels": {
+                "Off": "Off",
+                "Subtle": "Subtle",
+                "Strong": "Strong"
             }
         },
         "SystemModuleMoved": "The retro {system} sheets have moved to their own module: install and enable {module} to keep them.",

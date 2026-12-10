@@ -3,7 +3,7 @@
         "Settings": {
             "Scanlines": {
                 "Name": "Líneas de escaneo",
-                "Hint": "Líneas horizontales y patrón RGB sobre las ventanas y los mensajes del chat."
+                "Hint": "Líneas horizontales y patrón RGB sobre las ventanas y los mensajes del chat. En sutil son lo bastante tenues para leer a través de ellas."
             },
             "Glow": {
                 "Name": "Resplandor",
@@ -11,7 +11,12 @@
             },
             "Aberration": {
                 "Name": "Aberración cromática",
-                "Hint": "Bordes de color temblorosos en los textos tirables al pasar el ratón por encima."
+                "Hint": "Bordes de color temblorosos en los textos tirables al pasar el ratón por encima. Apagada para quien pida al sistema reducir el movimiento."
+            },
+            "Levels": {
+                "Off": "Apagado",
+                "Subtle": "Sutil",
+                "Strong": "Fuerte"
             }
         },
         "SystemModuleMoved": "Las hojas retro de {system} ahora tienen su propio módulo: instala y activa {module} para seguir usándolas.",

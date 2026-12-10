@@ -9,12 +9,36 @@ $terminal-color-inverse: #242731;
 // Colors
 $main-color: #000;
 
+// Font roles, one job each:
+//  - retro: an old terminal's pixel font, condensed, for titles, headings and labels
+//  - display: the screen of the terminal, unused for now
+//  - ui: the Foundry interface (sidebar, windows, buttons...)
+//  - terminal: console and body text, inputs and numbers
+//  - reading: long text set apart from the terminal, unused for now
+$font-display: 'Orbitron', 'Blinker', sans-serif;
+$font-ui: 'Blinker', sans-serif;
+$font-terminal: 'IBM Plex Mono', monospace;
+$font-retro: 'VT323', 'IBM Plex Mono', monospace;
+$font-reading: 'Allo', 'Blinker', sans-serif;
+
+// Red for text. $line-color is too dark for text on black (3:1), so it only draws
+// lines, borders and accents; this one reads at 5.4:1 on black and 4.6:1 on #171619.
+$text-accent-color: #e5484d;
+
+// Edges of windows, chat messages and scrollbars: the lightest gray that still sits back,
+// at the 3:1 that controls and panel edges need on black.
+$panel-border-color: #555b6e;
+$panel-border: 1px solid $panel-border-color;
+
+// Titles are short: tighter than body text, but with room for a second line
+$title-line-height: 1.25;
+
 // General UI
-$ui-font: 'Blinker', monospace;
+$ui-font: $font-ui;
 $ui-header-background-color: #242731;
 $ui-background-color: #000;
 $ui-main-color: #ddd;
-$ui-window-border: 1px solid #242731;
+$ui-window-border: $panel-border;
 $ui-window-background: #000;
 $ui-tab-background: #000000a6;
 
@@ -23,6 +47,11 @@ $main-background: #000;
 $secondary-background: #242731;
 $muted-background: #171619;
 
+// Selected entry in vertical lists (journal pages, setting categories, combatants...)
+$selected-background: $secondary-background;
+$selected-bar: inset 3px 0 0 $highlight-color;
+$hover-background: $muted-background;
+
 // Borders
 $main-border: 1px solid #242731;
 $main-border-radius: 5px;
@@ -30,13 +59,15 @@ $accent-border: 1px solid $accent-color;
 $active-border: 1px solid $highlight-color;
 $disabled-border: 1px dashed $terminal-color;
 
-$text-main-font: 'Allo', 'Blinker', sans-serif;
-$text-main-size: var(--font-size-14);
-$text-line-height: 1.6;
-$text-secondary-font: 'IBM Plex Mono', monospace;
+$text-main-font: $font-terminal;
+// The size and spacing of the descriptions in the Retro - Mothership sheets, so the same
+// text reads the same in a journal and in a sheet
+$text-main-size: 0.8rem;
+$text-line-height: 1.5;
+$text-secondary-font: $font-terminal;
 
 // Console-like body text (chat messages, bubbles...)
-$sheet-text-font: 'IBM Plex Mono', monospace;
+$sheet-text-font: $font-terminal;
 $sheet-text-size: 0.8rem;
 $sheet-text-line-height: 1.2rem;
 
@@ -44,36 +75,36 @@ $sheet-text-line-height: 1.2rem;
 $journal-background: #000;
 $journal-text-color: #d6d6d6;
 
-$title-top-color: #af1c1c;
-$title-top-font: 'Orbitron', monospace;
+$title-top-color: $text-accent-color;
+$title-top-font: $font-retro;
 
 $journal-sidebar-background: #000000d1;
 $journal-header-background: #000;
-$journal-title-font: 'Kosugi', monospace;
+$journal-title-font: $font-retro;
 $journal-title-color: #fff;
 
 $title-h1-color: #fff;
-$title-h1-font: 'Orbitron';
+$title-h1-font: $font-retro;
 $title-h1-size: 1.6rem;
 $title-h1-weight: bold;
 
 $title-h2-color: #fff;
-$title-h2-font: 'IBM Plex Mono';
+$title-h2-font: $font-retro;
 $title-h2-size: 1.3rem;
 $title-h2-weight: bold;
 
-$title-h3-color: #af1c1c;
-$title-h3-font: 'IBM Plex Mono';
+$title-h3-color: $text-accent-color;
+$title-h3-font: $font-retro;
 $title-h3-size: 1.1rem;
 $title-h3-weight: bold;
 
 $title-h4-color: #fff;
-$title-h4-font: 'IBM Plex Mono';
+$title-h4-font: $font-retro;
 $title-h4-size: 1rem;
 $title-h4-weight: normal;
 
 $title-h5-color: #fff;
-$title-h5-font: 'Blinker';
+$title-h5-font: $font-retro;
 $title-h5-size: 0.9rem;
 $title-h5-weight: bold;
 
@@ -89,26 +120,25 @@ $success-color: #3ddc6b;
 $failure-color: #ff4545;
 
 // Inputs
-$input-label-font: 'Kosugi', sans-serif;
+$input-label-font: $font-terminal;
 $input-label-color: $terminal-color;
 $input-label-color-inverse: $terminal-color-inverse;
 $input-background-color: #242731;
-$input-text-font: 'IBM Plex Mono', sans-serif;
+$input-text-font: $font-terminal;
 $input-text-color: $terminal-color;
 $input-border: 1px solid $terminal-color;
 $input-border-radius: 0px;
 
 // Scroll Bar
-$scrollbar-color: #ddd;
-$scrollbar-border-color: #ddd;
+$scrollbar-color: $panel-border-color;
 
 // Tables
 $table-border: 1px solid #242731;
 $table-header-background: $terminal-color;
 $table-row-strip-color: #171619;
-$table-header-font: 'Kosugi', sans-serif;
+$table-header-font: $font-terminal;
 $table-header-color: $terminal-color-inverse;
-$table-body-font: 'IBM Plex Mono', monospace;
+$table-body-font: $font-terminal;
 $table-body-color: #fff;
 
 // Quotes
@@ -119,18 +149,19 @@ $quote-border-color: #af1c1c;
 // Buttons
 $button-background-color: $main-color;
 $button-text-color: #fff;
-$button-text-font: 'Kosugi', monospace;
+// Interface font: monospaced capitals are too wide for Foundry's buttons and menus
+$button-text-font: $font-ui;
 $button-border: 1px solid $main-color;
 $button-border-radius: 0px;
 
 // Numbers
-$number-font: 'Kosugi', serif;
+$number-font: $font-terminal;
 $number-weight: bold;
 
 // Chat
 $chat-msg-background: #171619;
 $chat-msg-color: #fff;
-$chat-msg-border: 1px solid #242731;
+$chat-msg-border: $panel-border;
 $chat-msg-header-background: #242731;
 $chat-msg-header-color: #aaa;
 
