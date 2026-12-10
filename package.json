@@ -1,6 +1,6 @@
 {
     "name": "retro-dark-theme",
-    "version": "4.0.0",
+    "version": "4.1.0",
     "description": "Dark theme with old terminal vibes.",
     "scripts": {
         "build": "webpack --mode production",

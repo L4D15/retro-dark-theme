@@ -1,3 +1,16 @@
+# 4.1.0
+
+-   General: Ship the fonts with the theme instead of loading them from Google Fonts, so nothing comes from outside the Foundry server.
+-   General: Set titles and headings in VT323, an old terminal's pixel font, and journal text in IBM Plex Mono, at the size and spacing of the Retro - Mothership sheet descriptions.
+-   General: Scanlines, glow and chromatic aberration each go from on/off to Off, Subtle or Strong, Strong by default. Players who had turned one off keep it off. The moving effects stop for players whose system asks to reduce motion.
+-   Interface: Gray window borders and scrollbars, and a deeper window shadow.
+-   Interface: Mark the selected entry in lists (setting categories, journal pages, combatants) with a bar on its left.
+-   Interface: Gray toggles in the scene controls, square scene navigation and hotbar slots, and dashed empty hotbar slots.
+-   Interface: Buttons in Blinker, letter-spaced, so long labels fit on one line.
+-   Interface: Setting hints upright and with more line spacing, instead of slanted and crowded.
+-   Journals: Titles on black in a brighter red, readable at a glance, and more space around headings.
+-   Chat: Gray message borders, more space between messages, and the delete button only on the message under the mouse.
+
 # 4.0.0
 
 -   General: The Mothership sheets, chat cards and dialogs move to their own module, [Retro - Mothership](https://github.com/L4D15/retro-mothership), so this theme only styles the Foundry interface and can be combined with the system modules or replaced by another UI theme. Game Masters of Mothership worlds get a notice to install it.
